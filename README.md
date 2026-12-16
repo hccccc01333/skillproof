@@ -1,31 +1,20 @@
-<div align="center">
+<p align="center"><img src=".github/readme/hero.svg" alt="SkillProof: Record once. Verify the result." width="100%"></p>
 
-# skillproof
+# SkillProof
 
-### Record a browser task once. Get back a skill an agent can run — and a completion check that says what it could not verify.
+Record a browser task once. Get a reusable skill and a completion check that tells you what it could not verify.
 
-```bash
-git clone https://github.com/hccccc01333/skillproof && cd skillproof && bash setup.sh
-```
+**[Try the benchmark in Codespaces](https://codespaces.new/hccccc01333/skillproof?quickstart=1)** and run `python reproduce.py`. No model or credentials needed for this check. [Record your own task](docs/quickstart.md) · [Read the methods and results](docs/technical-report.md)
+
+<img src="docs/assets/ladder.png" alt="Recorded replay, re-parameterized replay and skill plus verifier compared across three states of the ExpenseDesk test app" width="820">
+
+This comparison runs on **ExpenseDesk**, the repository’s own resettable test app. On the revised page, both replay baselines scored 25/100 and the skill plus verifier scored 100/100 under this benchmark’s rubric. This is not a general browser-task success rate.
 
 [![verify](https://github.com/hccccc01333/skillproof/actions/workflows/verify.yml/badge.svg)](https://github.com/hccccc01333/skillproof/actions/workflows/verify.yml)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/hccccc01333/skillproof?quickstart=1)
 [![License](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white)](#requirements)
 [![Verify](https://img.shields.io/badge/verify-11s%20%C2%B7%20no%20model%20%C2%B7%20no%20credentials-2f5fd0?style=flat-square)](#verify-it-yourself)
-
-[How it works](#how-it-works) · [What you need](#what-you-need) · [Why you can trust it](#why-you-can-trust-it) · [Verify it yourself](#verify-it-yourself) · [What this does not claim](#what-this-does-not-claim)
-
-**30 seconds, no install:** [open a codespace](https://codespaces.new/hccccc01333/skillproof?quickstart=1),
-then `python reproduce.py` — it checks the numbers on this page against a live
-app, with no model and no credentials.
-
-**New here?** [docs/quickstart.md](docs/quickstart.md) — ten minutes, your own
-page, and the parts that will bite you.
-**Reading it as research?** [docs/technical-report.md](docs/technical-report.md)
-— the claims, the setup, the numbers, and what would falsify them.
-
-</div>
 
 ---
 
@@ -62,11 +51,7 @@ touches Playwright and nothing else.
 
 ## Why you can trust it
 
-Because the numbers include the baseline nobody runs.
-
-Everyone measures a new agent method against **doing nothing**. Nobody measures
-it against the cheap alternative: **replaying the demonstration**. So we did. A
-recording replayed verbatim, no model involved:
+We compared with a cheaper baseline: replaying the demonstration verbatim, without a model.
 
 | | the page it was recorded from | after a UI revision that also drops the test hooks |
 |---|---|---|
@@ -74,11 +59,9 @@ recording replayed verbatim, no model involved:
 | **a skill + its verifier** | 100 / 100 | **100 / 100** |
 
 A recording is perfect until the page moves, and then it is worth 75 points
-less. That is the gap a skill has to close, and it is the only gap worth closing.
+less. That is the gap a skill has to close, in this example.
 
-![Two baselines and the skill across three page states: the replay falls from
-100 to 25 as the page moves, the re-parameterized replay falls to 25 with it,
-and the skill holds 100 where both collapse](docs/assets/ladder.png)
+[Open the benchmark comparison figure at full size](docs/assets/ladder.png).
 
 The re-parameterized baseline is the strong version of "just script it": it
 re-reads every value from the live page, and it ties the recording where the
@@ -450,3 +433,5 @@ question the induction asks when it cannot work something out on its own.
 All three come from **Work2Skill**. The relationship is kept current here rather
 than settled once: the borrowed parts may be replaced as this project develops,
 and what replaces them is worth recording.
+
+<sub>[Project icon · SVG](.github/readme/icon.svg)</sub>
